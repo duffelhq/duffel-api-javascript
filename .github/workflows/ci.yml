@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6.3.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .tool-versions
 
@@ -58,7 +58,7 @@ jobs:
         uses: actions/checkout@v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6.3.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .tool-versions
 
@@ -91,7 +91,7 @@ jobs:
         uses: actions/checkout@v6.1.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6.3.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .tool-versions
 
@@ -126,7 +126,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6.3.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .tool-versions
 
