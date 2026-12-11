@@ -13,7 +13,7 @@ jobs:
       id-token: write # to enable OIDC for npm trusted publishing and provenance
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.1.0
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
