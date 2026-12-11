@@ -1,0 +1,29 @@
+version: 2
+
+updates:
+  # Yarn uses Dependabot's npm ecosystem.
+  - package-ecosystem: npm
+    directories:
+      - '/'
+      - '/examples/with-next'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 6
+    commit-message:
+      prefix: build
+      include: scope
+    # Match dashboard-v2: allow patches after 7 days, minors after 14,
+    # and majors after 30. Major updates remain enabled.
+    cooldown:
+      default-days: 14
+      semver-major-days: 30
+      semver-minor-days: 14
+      semver-patch-days: 7
+
+  # GitHub Actions uses the default cooldown rather than SemVer cooldowns.
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14

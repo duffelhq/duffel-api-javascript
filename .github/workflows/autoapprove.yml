@@ -1,12 +1,22 @@
 name: Auto approve bump version PR
 
-on: pull_request_target
+# Release PRs come from a branch in this repository, so they do not need
+# pull_request_target (blocked by GitHub's default policy for public repos).
+on: pull_request
 
 jobs:
   auto-approve:
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
     steps:
+      # Keep the required job running on every PR; only release PRs receive
+      # an approval. Other PRs complete successfully with this step skipped.
       - uses: hmarr/auto-approve-action@v4.0.0
-        if: github.actor == 'duffel-bot'
+        if: >-
+          github.actor == 'duffel-bot' &&
+          github.event.pull_request.user.login == 'duffel-bot' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          startsWith(github.event.pull_request.head.ref, 'version-bump/')
         with:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
