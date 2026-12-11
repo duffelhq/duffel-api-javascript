@@ -1,16 +1,4 @@
 {
-  "extends": [
-    "config:base",
-    ":semanticCommits",
-    ":semanticCommitTypeAll(build)",
-    "schedule:monthly",
-    ":combinePatchMinorReleases"
-  ],
-  "labels": ["dependencies"],
-  "packageRules": [
-    {
-      "matchPackageNames": ["@commitlint", "eslint", "lint-staged", "prettier"],
-      "automerge": true
-    }
-  ]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabled": false
 }
