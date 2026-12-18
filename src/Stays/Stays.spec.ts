@@ -143,4 +143,45 @@ describe('Stays', () => {
     const response = await duffel.stays.search(mockSearchParams)
     expect(response.data).toEqual(mockResponse.data)
   })
+
+  it('should send `eligible_deal_types` and surface `deal_types` in the response', async () => {
+    const [room] = MOCK_SEARCH_RESULT.accommodation.rooms
+    const [publicRate, dealRate] = room.rates
+    const mockResult = {
+      ...MOCK_SEARCH_RESULT,
+      accommodation: {
+        ...MOCK_SEARCH_RESULT.accommodation,
+        rooms: [
+          {
+            ...room,
+            rates: [
+              { ...publicRate, deal_types: [] },
+              { ...dealRate, deal_types: ['government'] },
+            ],
+          },
+        ],
+      },
+    }
+    const mockResponse = { data: { results: [mockResult] } }
+    const mockSearchParams: StaysSearchParams = {
+      accommodation: {
+        ids: ['acc_12345'],
+        fetch_rates: true,
+      },
+      check_in_date: '2023-10-20',
+      check_out_date: '2023-10-24',
+      guests: [{ type: 'adult' }, { type: 'adult' }],
+      rooms: 1,
+      eligible_deal_types: ['government', 'military'],
+    }
+
+    nock(/(.*)/)
+      .post('/stays/search', (body) => {
+        expect(body.data).toEqual(mockSearchParams)
+        return true
+      })
+      .reply(200, mockResponse)
+    const response = await duffel.stays.search(mockSearchParams)
+    expect(response.data).toEqual(mockResponse.data)
+  })
 })
