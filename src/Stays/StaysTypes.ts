@@ -85,6 +85,15 @@ export interface StaysRateCancellationTimeline {
   currency: string
 }
 
+export type StaysDealType =
+  | 'closed_user_group'
+  | 'mobile'
+  | 'seasonal'
+  | 'promotion'
+  | 'corporate'
+  | 'government'
+  | 'military'
+
 export type StaysLoyaltyProgrammeReference =
   | 'wyndham_rewards'
   | 'choice_privileges'
@@ -144,6 +153,13 @@ export interface StaysRate {
    * The conditions or policies that apply to the rate. The information provided should be treated as mandatory and displayed to the traveller during and after the booking process.
    */
   conditions: Array<StaysRateCondition>
+
+  /**
+   * The deal type that applied to the rate. Deals may include benefits beyond a suppliers public rate, such as discounted price or different conditions.
+   * Contains the matching value when the rate was returned for a deal type requested in eligible deal types.
+   * This will be an empty list if no deals apply, and null if there are no known deals.
+   */
+  deal_types: StaysDealType[] | null
 
   /**
    * Fees are sometimes payable at time of check in. These fees are not collected during the booking process
@@ -783,6 +799,8 @@ type Child = { type: 'child'; age: number }
 
 export type Guest = Adult | Child
 
+export type StaysEligibleDealType = 'government' | 'military'
+
 interface CommonStaysSearchParams {
   check_in_date: string
   check_out_date: string
@@ -802,6 +820,15 @@ interface CommonStaysSearchParams {
    * Matching is best-effort: a supported negotiated rate is not guaranteed to be available.
    */
   negotiated_rate_ids?: string[]
+
+  /**
+   * The deal types the lead guest is eligible for. Supported deal types:
+     - government: government employees, such as federal employees travelling on per diem.
+     - military: military personnel, and at some hotels veterans.
+
+     Rates for those deal types are returned alongside the other rates. The final eligibility decision always lies with the hotel.
+   */
+  eligible_deal_types?: StaysEligibleDealType[] | null
 }
 
 export type LocationParams = {
