@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../Client'
 import {
   AddServices,
   CreateOrder,
@@ -26,7 +27,7 @@ export class Orders extends Resource {
    * @param {string} id - Duffel's unique identifier for the order
    */
   public get = async (id: string): Promise<DuffelResponse<Order>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of orders. The results may be returned in any order.
@@ -72,7 +73,7 @@ export class Orders extends Resource {
   ): Promise<DuffelResponse<Order>> => {
     return this.request({
       method: 'PATCH',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
       data: { options },
     })
   }
@@ -86,7 +87,7 @@ export class Orders extends Resource {
   ): Promise<DuffelResponse<OrderAvailableService[]>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/${id}/available_services`,
+      path: `${this.path}/${pathSegment(id)}/available_services`,
     })
 
   /**
@@ -101,7 +102,7 @@ export class Orders extends Resource {
   ): Promise<DuffelResponse<Order>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${id}/services`,
+      path: `${this.path}/${pathSegment(id)}/services`,
       data: options,
     })
 }

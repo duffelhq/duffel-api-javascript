@@ -1,4 +1,4 @@
-import { Client } from '../../Client'
+import { Client, pathSegment } from '../../Client'
 import { ListParamsBookings, StaysBooking } from '../StaysTypes'
 import { Resource } from '../../Resource'
 import { DuffelResponse, PaginationMeta } from '../../types'
@@ -61,7 +61,7 @@ export class Bookings extends Resource {
   ): Promise<DuffelResponse<StaysBooking>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/${bookingId}`,
+      path: `${this.path}/${pathSegment(bookingId)}`,
     })
 
   /**
@@ -92,6 +92,6 @@ export class Bookings extends Resource {
   ): Promise<DuffelResponse<StaysBooking>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${bookingId}/actions/cancel`,
+      path: `${this.path}/${pathSegment(bookingId)}/actions/cancel`,
     })
 }

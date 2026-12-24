@@ -1,4 +1,4 @@
-import { Client } from '../../Client'
+import { Client, pathSegment } from '../../Client'
 import { Resource } from '../../Resource'
 import { DuffelResponse, LoyaltyProgramme, PaginationMeta } from '../../types'
 
@@ -23,7 +23,7 @@ export class LoyaltyProgrammes extends Resource {
    * @link https://duffel.com/docs/api/loyalty-programmes/get-a-single-loyalty-programme
    */
   public get = async (id: string): Promise<DuffelResponse<LoyaltyProgramme>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of loyalty programmes. The results may be returned in any order.

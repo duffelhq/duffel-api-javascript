@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../Client'
 import { Airport, DuffelResponse, PaginationMeta } from '../../types'
 
 /** Airports are used to identify origins and destinations in journey slices
@@ -22,7 +23,7 @@ export class Airports extends Resource {
    * @link https://duffel.com/docs/api/airports/get-airport-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<Airport>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of airports. The results may be returned in any order.

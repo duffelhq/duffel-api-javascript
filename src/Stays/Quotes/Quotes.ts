@@ -1,4 +1,4 @@
-import { Client } from '../../Client'
+import { Client, pathSegment } from '../../Client'
 import { StaysQuote } from '../StaysTypes'
 import { Resource } from '../../Resource'
 import { DuffelResponse } from '../../types'
@@ -21,7 +21,7 @@ export class Quotes extends Resource {
   public get = async (quoteId: string): Promise<DuffelResponse<StaysQuote>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/${quoteId}`,
+      path: `${this.path}/${pathSegment(quoteId)}`,
     })
 
   /**

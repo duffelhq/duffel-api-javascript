@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../Client'
 import { DuffelResponse, OrderChangeOffer, PaginationMeta } from '../../types'
 
 /**
@@ -25,7 +26,7 @@ export class OrderChangeOffers extends Resource {
    * @link https://duffel.com/docs/api/order-change-offers/get-order-change-offer-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<OrderChangeOffer>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of order change offers. The results may be returned in any order.

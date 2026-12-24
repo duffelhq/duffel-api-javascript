@@ -1,5 +1,6 @@
 import { DuffelResponse } from '../../types'
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../Client'
 import { CreatePaymentIntent, PaymentIntent } from './PaymentIntentsType'
 
 export class PaymentIntents extends Resource {
@@ -19,14 +20,17 @@ export class PaymentIntents extends Resource {
    * @link https://duffel.com/docs/api/payment-intents/get-payment-intent-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<PaymentIntent>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Once you've successfully collected the customer's card details, using the `client_token` from when you first created the Payment Intent, you then need to confirm it using this endpoint.
    * Once confirmed, the amount charged to your customer's card will be added to your `Balance` (minus any Duffel Payment fees).
    */
   public confirm = async (id: string): Promise<DuffelResponse<PaymentIntent>> =>
-    this.request({ method: 'POST', path: `${this.path}/${id}/actions/confirm` })
+    this.request({
+      method: 'POST',
+      path: `${this.path}/${pathSegment(id)}/actions/confirm`,
+    })
 
   /**
    * To begin the process of collecting a card payment from your customer, you need to create a Payment Intent.

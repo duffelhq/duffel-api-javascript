@@ -1,4 +1,4 @@
-import { Client } from '../../Client'
+import { Client, pathSegment } from '../../Client'
 import { Resource } from '../../Resource'
 import {
   DuffelResponse,
@@ -42,7 +42,11 @@ export class Offers extends Resource {
     id: string,
     params?: { return_available_services: boolean },
   ): Promise<DuffelResponse<Offer>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}`, params })
+    this.request({
+      method: 'GET',
+      path: `${this.path}/${pathSegment(id)}`,
+      params,
+    })
 
   /**
    * Retrieves a page of offers. The results may be returned in any order.
@@ -96,7 +100,7 @@ export class Offers extends Resource {
   ): Promise<DuffelResponse<UpdateOffer>> =>
     this.request({
       method: 'PATCH',
-      path: `${this.path}/${offerId}/passengers/${passengerId}`,
+      path: `${this.path}/${pathSegment(offerId)}/passengers/${pathSegment(passengerId)}`,
       ...(params && { data: params }),
     })
 
@@ -111,7 +115,7 @@ export class Offers extends Resource {
   ): Promise<DuffelResponse<OfferPriced>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${offerId}/actions/price`,
+      path: `${this.path}/${pathSegment(offerId)}/actions/price`,
       data: params,
     })
 
@@ -124,6 +128,6 @@ export class Offers extends Resource {
   ): Promise<DuffelResponse<Offer[]>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${offerId}/upsell`,
+      path: `${this.path}/${pathSegment(offerId)}/upsell`,
     })
 }

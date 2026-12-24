@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../Client'
 import {
   Aircraft as AircraftType,
   DuffelResponse,
@@ -26,7 +27,7 @@ export class Aircraft extends Resource {
    * @link https://duffel.com/docs/api/aircraft/get-aircraft-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<AircraftType>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of aircraft. The results may be returned in any order.

@@ -1,4 +1,4 @@
-import { Client } from '../../Client'
+import { Client, pathSegment } from '../../Client'
 import {
   StaysNegotiatedRate,
   StaysNegotiatedRateCreatePayload,
@@ -41,7 +41,7 @@ export class NegotiatedRates extends Resource {
   ): Promise<DuffelResponse<StaysNegotiatedRate>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
     })
 
   /**
@@ -55,7 +55,7 @@ export class NegotiatedRates extends Resource {
   ): Promise<DuffelResponse<StaysNegotiatedRate>> =>
     this.request({
       method: 'PATCH',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
       data: payload,
     })
 
@@ -86,6 +86,6 @@ export class NegotiatedRates extends Resource {
   ): Promise<DuffelResponse<StaysNegotiatedRate>> =>
     this.request({
       method: 'DELETE',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
     })
 }
