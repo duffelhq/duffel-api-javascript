@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../pathSegment'
 import {
   CreateOrderChangeRequest,
   DuffelResponse,
@@ -29,7 +30,7 @@ export class OrderChangeRequests extends Resource {
   public get = async (
     id: string,
   ): Promise<DuffelResponse<OrderChangeRequestResponse>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    *

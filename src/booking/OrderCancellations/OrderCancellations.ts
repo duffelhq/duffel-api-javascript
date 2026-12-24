@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../pathSegment'
 import {
   CreateOrderCancellation,
   DuffelResponse,
@@ -23,7 +24,7 @@ export class OrderCancellations extends Resource {
    * @link https:/duffel.com/docs/api/order-cancellations/get-order-cancellation-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<OrderCancellation>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of order cancellations. The results may be returned in any order.
@@ -66,5 +67,8 @@ export class OrderCancellations extends Resource {
   public confirm = async (
     id: string,
   ): Promise<DuffelResponse<OrderCancellation>> =>
-    this.request({ method: 'POST', path: `${this.path}/${id}/actions/confirm` })
+    this.request({
+      method: 'POST',
+      path: `${this.path}/${pathSegment(id)}/actions/confirm`,
+    })
 }

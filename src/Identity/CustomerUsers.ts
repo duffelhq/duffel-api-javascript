@@ -1,4 +1,5 @@
 import { Client } from '../Client'
+import { pathSegment } from '../pathSegment'
 import { Resource } from '../Resource'
 import { DuffelResponse, PaginationMeta } from '../types'
 import { CustomerUser, CustomerUserPayload } from './IdentityTypes'
@@ -28,7 +29,7 @@ export class CustomerUsers extends Resource {
   public get = async (
     id: CustomerUser['id'],
   ): Promise<DuffelResponse<CustomerUser>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Updates a customer user based on provided ID
@@ -37,7 +38,11 @@ export class CustomerUsers extends Resource {
     id: CustomerUser['id'],
     data: CustomerUserPayload,
   ): Promise<DuffelResponse<CustomerUser>> =>
-    this.request({ method: 'PUT', path: `${this.path}/${id}`, data })
+    this.request({
+      method: 'PUT',
+      path: `${this.path}/${pathSegment(id)}`,
+      data,
+    })
 
   /**
    * Retrieves a list of customer user groups

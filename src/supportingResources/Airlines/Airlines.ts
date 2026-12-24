@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../pathSegment'
 import { Airline, DuffelResponse, PaginationMeta } from '../../types'
 
 /** Airlines are used to identify the air travel companies selling and operating flights
@@ -22,7 +23,7 @@ export class Airlines extends Resource {
    * @link https://duffel.com/docs/api/airlines/get-airline-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<Airline>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of airlines. The results may be returned in any order.

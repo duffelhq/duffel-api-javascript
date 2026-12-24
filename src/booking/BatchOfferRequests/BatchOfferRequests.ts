@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Resource } from '../../Resource'
 import {
   BatchOfferRequest,
@@ -33,7 +34,7 @@ export class BatchOfferRequests extends Resource {
    * @link https:/duffel.com/docs/api/offer-requests/get-offer-request-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<BatchOfferRequest>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * To search for flights, you'll need to create an `offer request`.
