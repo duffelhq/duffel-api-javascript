@@ -1,4 +1,5 @@
-import { Client, pathSegment } from '../../Client'
+import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Resource } from '../../Resource'
 import { CreateOfferRequest, DuffelResponse, OfferRequest } from '../../types'
 import {

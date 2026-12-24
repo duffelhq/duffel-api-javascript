@@ -10,7 +10,8 @@ import {
   WebhooksUpdateParams,
 } from '../../types'
 import { Resource } from '../../Resource'
-import { Client, pathSegment } from '../../Client'
+import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 
 export class Webhooks extends Resource {
   /**

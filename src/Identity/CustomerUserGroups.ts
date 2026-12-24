@@ -1,4 +1,5 @@
-import { Client, pathSegment } from '../Client'
+import { Client } from '../Client'
+import { pathSegment } from '../pathSegment'
 import { Resource } from '../Resource'
 import { DuffelResponse, PaginationMeta } from '../types'
 import { CustomerUserGroup, CustomerUserGroupPayload } from './IdentityTypes'

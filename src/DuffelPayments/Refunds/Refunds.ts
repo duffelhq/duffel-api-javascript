@@ -1,5 +1,5 @@
 import { Resource } from '../../Resource'
-import { pathSegment } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { DuffelResponse } from '../../types'
 import { CreateRefund, Refund } from './RefundsType'
 

@@ -1,6 +1,6 @@
 import { DuffelResponse } from '../../types'
 import { Resource } from '../../Resource'
-import { pathSegment } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { CreatePaymentIntent, PaymentIntent } from './PaymentIntentsType'
 
 export class PaymentIntents extends Resource {

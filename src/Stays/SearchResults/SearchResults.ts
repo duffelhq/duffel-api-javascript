@@ -1,4 +1,5 @@
-import { Client, pathSegment } from '../../Client'
+import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { StaysSearchResult } from '../StaysTypes'
 import { Resource } from '../../Resource'
 import { DuffelResponse } from '../../types'

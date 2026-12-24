@@ -1,5 +1,5 @@
 import { Resource } from '../../Resource'
-import { pathSegment } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Airline, DuffelResponse, PaginationMeta } from '../../types'
 
 /** Airlines are used to identify the air travel companies selling and operating flights

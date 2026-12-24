@@ -1,5 +1,5 @@
 import { Resource } from '../../Resource'
-import { pathSegment } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Airport, DuffelResponse, PaginationMeta } from '../../types'
 
 /** Airports are used to identify origins and destinations in journey slices
