@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../pathSegment'
 import {
   ConfirmOrderChangePayment,
   CreateOrderChangeParameters,
@@ -36,7 +37,7 @@ export class OrderChanges extends Resource {
    * @link https://duffel.com/docs/api/order-changes/get-order-change-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<OrderChangeOffer>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Once you've created a pending order change, you'll know the change_total_amount due for the change.
@@ -50,7 +51,7 @@ export class OrderChanges extends Resource {
   ): Promise<DuffelResponse<OrderChangeOffer>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${id}/actions/confirm`,
+      path: `${this.path}/${pathSegment(id)}/actions/confirm`,
       data: options,
     })
 }

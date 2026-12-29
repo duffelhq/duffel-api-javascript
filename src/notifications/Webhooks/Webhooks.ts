@@ -11,6 +11,7 @@ import {
 } from '../../types'
 import { Resource } from '../../Resource'
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 
 export class Webhooks extends Resource {
   /**
@@ -31,7 +32,7 @@ export class Webhooks extends Resource {
   public redeliver = async (id: string): Promise<DuffelResponse<unknown>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/events/${id}/actions/redeliver`,
+      path: `${this.path}/events/${pathSegment(id)}/actions/redeliver`,
     })
 
   /**
@@ -41,7 +42,7 @@ export class Webhooks extends Resource {
   public ping = async (id: string): Promise<DuffelResponse<unknown>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${id}/actions/ping`,
+      path: `${this.path}/${pathSegment(id)}/actions/ping`,
     })
 
   /**
@@ -51,7 +52,7 @@ export class Webhooks extends Resource {
   public get = async (id: string): Promise<DuffelResponse<WebhooksType>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/events/${id}`,
+      path: `${this.path}/events/${pathSegment(id)}`,
     })
 
   /**
@@ -78,7 +79,7 @@ export class Webhooks extends Resource {
   public delete = async (id: string) =>
     this.request({
       method: 'DELETE',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
     })
 
   /**
@@ -91,7 +92,7 @@ export class Webhooks extends Resource {
   ) =>
     this.request({
       method: 'PATCH',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
       data: {
         active,
         events,

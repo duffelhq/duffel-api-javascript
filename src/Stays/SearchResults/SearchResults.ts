@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { StaysSearchResult } from '../StaysTypes'
 import { Resource } from '../../Resource'
 import { DuffelResponse } from '../../types'
@@ -23,6 +24,6 @@ export class SearchResults extends Resource {
   ): Promise<DuffelResponse<StaysSearchResult>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${searchResultId}/actions/fetch_all_rates`,
+      path: `${this.path}/${pathSegment(searchResultId)}/actions/fetch_all_rates`,
     })
 }

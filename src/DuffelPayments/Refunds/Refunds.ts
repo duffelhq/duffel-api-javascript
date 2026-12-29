@@ -1,4 +1,5 @@
 import { Resource } from '../../Resource'
+import { pathSegment } from '../../pathSegment'
 import { DuffelResponse } from '../../types'
 import { CreateRefund, Refund } from './RefundsType'
 
@@ -19,7 +20,7 @@ export class Refunds extends Resource {
    * @link https://duffel.com/docs/api/refunds/get-refund-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<Refund>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Create a Refund to refund some money to a customer that they paid using a Payment Intent. You must specify the amount and currency. The currency is currently limited to the currency in which the Payment Intent was made.

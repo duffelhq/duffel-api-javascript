@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Resource } from '../../Resource'
 import {
   CreateOfferRequest,
@@ -33,7 +34,7 @@ export class OfferRequests extends Resource {
    * @link https:/duffel.com/docs/api/offer-requests/get-offer-request-by-id
    */
   public get = async (id: string): Promise<DuffelResponse<OfferRequest>> =>
-    this.request({ method: 'GET', path: `${this.path}/${id}` })
+    this.request({ method: 'GET', path: `${this.path}/${pathSegment(id)}` })
 
   /**
    * Retrieves a page of offer requests. The results may be returned in any order.

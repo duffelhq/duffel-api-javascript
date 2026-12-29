@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Resource } from '../../Resource'
 import { DuffelResponse, Order } from '../../types'
 import {
@@ -55,7 +56,7 @@ export class AirlineInitiatedChanges extends Resource {
   ): Promise<DuffelResponse<AirlineInitiatedChange>> =>
     this.request({
       method: 'PATCH',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
       data: { action_taken },
     })
 
@@ -72,7 +73,7 @@ export class AirlineInitiatedChanges extends Resource {
   ): Promise<DuffelResponse<AirlineInitiatedChange>> =>
     this.request({
       method: 'POST',
-      path: `${this.path}/${id}/actions/accept`,
+      path: `${this.path}/${pathSegment(id)}/actions/accept`,
     })
 
   /**

@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { Resource } from '../../Resource'
 import { CreateOfferRequest, DuffelResponse, OfferRequest } from '../../types'
 import {
@@ -36,7 +37,7 @@ export class PartialOfferRequests extends Resource {
   ): Promise<DuffelResponse<OfferRequest>> => {
     return this.request({
       method: 'GET',
-      path: `${this.path}/${id}`,
+      path: `${this.path}/${pathSegment(id)}`,
       params: options,
     })
   }
@@ -77,7 +78,7 @@ export class PartialOfferRequests extends Resource {
   ): Promise<DuffelResponse<OfferRequest>> => {
     return this.request({
       method: 'GET',
-      path: `${this.path}/${id}/fares`,
+      path: `${this.path}/${pathSegment(id)}/fares`,
       params: options,
     })
   }

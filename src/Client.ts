@@ -6,6 +6,7 @@ import {
   ApiResponseMeta,
   ApiResponseError,
 } from './types'
+import { isUnsafePath } from './pathSegment'
 
 export interface Config {
   token: string
@@ -85,7 +86,15 @@ export class Client {
   }): Promise<DuffelResponse<T_Data>> => {
     let body
     let responseBody
+    if (isUnsafePath(path)) {
+      throw new Error(
+        `Refusing to request unsafe path: ${JSON.stringify(path)}`,
+      )
+    }
     const fullPath = new URL(path, this.basePath)
+    if (fullPath.origin !== new URL(this.basePath).origin) {
+      throw new Error(`Refusing to request path outside of ${this.basePath}`)
+    }
     const userAgent = [
       `Duffel/${this.apiVersion}`,
       `duffel_api_javascript/${process.env.npm_package_version}`,

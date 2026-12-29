@@ -1,4 +1,5 @@
 import { Client } from '../../Client'
+import { pathSegment } from '../../pathSegment'
 import { StaysAccommodationBrand } from '../StaysTypes'
 import { Resource } from '../../Resource'
 import { DuffelResponse } from '../../types'
@@ -23,7 +24,7 @@ export class Brands extends Resource {
   ): Promise<DuffelResponse<StaysAccommodationBrand>> =>
     this.request({
       method: 'GET',
-      path: `${this.path}/${brandId}`,
+      path: `${this.path}/${pathSegment(brandId)}`,
     })
 
   /**
